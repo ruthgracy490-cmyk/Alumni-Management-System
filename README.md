@@ -1,7 +1,3 @@
-Here is a **cleaned and corrected version** of your content for **Alumni Management System (FSD Project)**:
-
----
-
 # Alumni Management System
 
 ## Overview
