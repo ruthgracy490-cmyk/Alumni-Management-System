@@ -1,0 +1,692 @@
+<!DOCTYPE html>
+<html lang="en">
+	<head>
+		<meta charset="utf-8">
+		<meta name="viewport" content="width=device-width,initial-scale=1">
+		<title>Alumni</title>
+		<meta
+			name="description"
+			content="University alumni landing page with hero section, navigation, and upcoming event showcase."
+		>
+		<link rel="stylesheet" href="style.css">
+		<style>
+			:root{
+				--navy:#1c2341;
+				--blue:#3f66d4;
+				--green:#36d38a;
+				--gold:#f0cf59;
+				--text:#1f2937;
+				--white:#ffffff;
+			}
+
+			*{
+				box-sizing:border-box;
+				font-family:"Segoe UI",Tahoma,Geneva,Verdana,sans-serif;
+			}
+
+			html,
+			body{
+				height:100%;
+			}
+
+			body{
+				margin:0;
+				color:var(--text);
+				background:#f5f5f5;
+				display:block;
+				overflow:hidden;
+			}
+
+			main{
+				height:calc(100vh - 106px);
+				overflow:hidden;
+			}
+
+			a{
+				color:inherit;
+				text-decoration:none;
+			}
+
+			.topbar{
+				background:var(--navy);
+				color:#f8fafc;
+			}
+
+			.topbar-inner,
+			.nav-inner,
+			.event-card{
+				width:min(1190px,calc(100% - 50px));
+				margin:0 auto;
+			}
+
+			.topbar-inner{
+				display:flex;
+				align-items:center;
+				justify-content:flex-start;
+				gap:20px;
+				min-height:36px;
+				font-size:14px;
+			}
+
+			.topbar-contact{
+				display:flex;
+				gap:40px;
+				flex-wrap:wrap;
+				font-weight:600;
+			}
+
+			.topbar-actions{
+				display:flex;
+				margin-right:-10px;
+			}
+
+			.topbar-actions a{
+				padding:12px 28px;
+				font-weight:700;
+				font-size:14px;
+			}
+
+			.topbar-actions .login{
+				background:var(--blue);
+			}
+
+			.topbar-actions .signup{
+				background:var(--green);
+			}
+
+			.main-nav{
+				height:78px;
+				background:#fff;
+				position:relative;
+				z-index:3;
+				box-shadow:0 1px 0 rgba(15,23,42,0.06);
+			}
+
+			.nav-inner{
+				display:grid;
+				grid-template-columns:auto 1fr auto;
+				align-items:center;
+				gap:28px;
+				min-height:78px;
+			}
+
+			.brand{
+				display:flex;
+				align-items:center;
+				gap:14px;
+				flex:0 0 auto;
+			}
+
+			.brand-mark{
+				width:44px;
+				height:44px;
+				border:2px solid var(--blue);
+				border-radius:50%;
+				display:grid;
+				place-items:center;
+				color:var(--blue);
+				font-size:20px;
+				font-weight:700;
+			}
+
+			.brand-copy h1{
+				margin:0;
+				font-size:20px;
+				color:#3c5faf;
+			}
+
+			.brand-copy p{
+				margin:2px 0 0;
+				font-size:11px;
+				color:#6b7280;
+			}
+
+			.nav-links{
+				display:flex;
+				align-items:center;
+				flex-wrap:nowrap;
+				gap:10px;
+				font-size:15px;
+				justify-content:center;
+				min-width:0;
+				margin:0 auto;
+			}
+
+			.nav-links a{
+				padding:27px 14px 23px;
+				color:#1f2937;
+				border-bottom:4px solid transparent;
+				font-weight:700;
+				white-space:nowrap;
+				transition:background .18s ease,color .18s ease,border-color .18s ease,transform .18s ease;
+			}
+
+			.nav-links a:hover{
+				background:#edf2ff;
+				color:var(--blue);
+				border-bottom-color:var(--blue);
+				transform:translateY(-1px);
+			}
+
+			.nav-links a.active{
+				background:#edf2ff;
+				border-bottom-color:var(--blue);
+			}
+
+			.nav-actions{
+				display:flex;
+				align-items:center;
+				gap:12px;
+				justify-self:end;
+			}
+
+			.nav-actions a{
+				padding:10px 20px;
+				font-size:14px;
+				font-weight:700;
+				color:#fff;
+				border-radius:4px;
+				transition:transform .18s ease,box-shadow .18s ease,opacity .18s ease;
+			}
+
+			.nav-actions a:hover{
+				transform:translateY(-2px);
+				box-shadow:0 14px 28px rgba(31,41,55,0.18);
+				opacity:.95;
+			}
+
+			.nav-actions .login{
+				background:var(--blue);
+			}
+
+			.nav-actions .signup{
+				background:var(--green);
+			}
+
+			.hero{
+				position:relative;
+				height:100%;
+				min-height:calc(100vh - 106px);
+				background:
+					linear-gradient(rgba(14,14,18,0.58),rgba(14,14,18,0.58)),
+					url("alumnibg2.jpg") center/cover no-repeat;
+				overflow:hidden;
+			}
+
+			.hero-inner{
+				position:relative;
+				width:100%;
+				margin:0;
+				min-height:100%;
+				display:flex;
+				align-items:flex-start;
+				padding:0 0 170px;
+			}
+
+			.hero-content{
+				max-width:760px;
+				color:#fff;
+				margin-left:180px;
+			}
+
+			.hero-content h2{
+				margin:0 0 18px;
+				font-size:88px;
+				line-height:0.95;
+				font-weight:800;
+				letter-spacing:-2px;
+			}
+
+			.hero-content h3{
+				margin:0 0 22px;
+				font-size:46px;
+				font-weight:300;
+			}
+
+			.hero-content h3 span{
+				color:var(--gold);
+				font-weight:500;
+			}
+
+			.hero-content p{
+				margin:0 0 34px;
+				max-width:760px;
+				font-size:17px;
+				line-height:1.7;
+				color:rgba(255,255,255,0.88);
+			}
+
+			.hero-buttons{
+				display:flex;
+				flex-wrap:wrap;
+				gap:22px;
+			}
+
+			.hero-buttons a{
+				display:inline-flex;
+				align-items:center;
+				justify-content:center;
+				min-width:162px;
+				height:60px;
+				font-size:15px;
+				font-weight:800;
+				text-transform:uppercase;
+				border-radius:0;
+			}
+
+			.hero-buttons .primary{
+				background:var(--blue);
+				color:#fff;
+			}
+
+			.hero-buttons .secondary{
+				background:#fff;
+				color:#303443;
+			}
+
+			.social-rail,
+			.slider-dots,
+			.settings-badge{
+				position:absolute;
+				z-index:2;
+			}
+
+			.social-rail{
+				left:36px;
+				top:280px;
+				display:flex;
+				flex-direction:column;
+				gap:16px;
+				color:#fff;
+				font-size:24px;
+				font-weight:700;
+				align-items:center;
+			}
+
+			.social-rail a{
+				width:34px;
+				text-align:center;
+			}
+
+			.social-rail .line{
+				width:36px;
+				height:1px;
+				background:rgba(255,255,255,0.55);
+			}
+
+			.settings-badge{
+				right:0;
+				top:220px;
+				width:34px;
+				height:34px;
+				background:var(--blue);
+				color:#fff;
+				display:grid;
+				place-items:center;
+				font-size:18px;
+			}
+
+			.slider-dots{
+				right:42px;
+				top:335px;
+				display:flex;
+				flex-direction:column;
+				gap:22px;
+			}
+
+			.slider-dots span{
+				width:18px;
+				height:18px;
+				border-radius:50%;
+				background:#fff;
+				border:3px solid rgba(255,255,255,0.95);
+				display:block;
+			}
+
+			.slider-dots .active{
+				background:var(--blue);
+			}
+
+			.event-card{
+				position:absolute;
+				left:50%;
+				bottom:26px;
+				transform:translateX(-50%);
+				background:var(--blue);
+				color:#fff;
+				display:grid;
+				grid-template-columns:minmax(280px,450px) 1fr;
+				align-items:stretch;
+				box-shadow:0 24px 60px rgba(30,41,59,0.24);
+			}
+
+			.event-image{
+				min-height:265px;
+				background:url("https://images.unsplash.com/photo-1498050108023-c5249f4df085?auto=format&fit=crop&w=900&q=80") center/cover no-repeat;
+				border:0px;
+			}
+
+			.event-body{
+				position:relative;
+				padding:42px 40px 38px;
+			}
+
+			.event-pill{
+				position:absolute;
+				top:-30px;
+				right:40px;
+				background:#fff;
+				color:#111827;
+				padding:12px 44px;
+				font-size:18px;
+				font-weight:800;
+			}
+
+			.countdown{
+				display:flex;
+				gap:10px;
+				align-items:flex-end;
+				margin-bottom:18px;
+			}
+
+			.time-box{
+				text-align:center;
+			}
+
+			.time-box strong{
+				display:block;
+				margin-bottom:6px;
+				font-size:12px;
+				font-weight:700;
+				color:rgba(255,255,255,0.9);
+				text-transform:capitalize;
+			}
+
+			.time-box span{
+				display:grid;
+				place-items:center;
+				width:42px;
+				height:40px;
+				border:1px solid rgba(255,255,255,0.55);
+				font-size:18px;
+				font-weight:800;
+			}
+
+			.countdown-note{
+				padding-bottom:6px;
+				font-size:17px;
+				font-weight:700;
+			}
+
+			.event-body h4{
+				margin:0 0 14px;
+				font-size:28px;
+				font-weight:500;
+			}
+
+			.event-body p{
+				margin:0;
+				max-width:620px;
+				font-size:16px;
+				line-height:1.7;
+				color:rgba(255,255,255,0.88);
+			}
+
+			@media (max-width:1100px){
+				.hero-content{
+					margin-left:120px;
+					max-width:680px;
+				}
+
+				.hero-content h2{
+					font-size:72px;
+				}
+
+				.hero-content h3{
+					font-size:36px;
+				}
+			}
+
+			@media (max-width:900px){
+				.topbar-inner,
+				.nav-inner{
+					width:min(100% - 24px,1190px);
+					padding-bottom:0;
+				}
+
+				.topbar-inner,
+				.nav-inner{
+					display:flex;
+					flex-direction:column;
+					align-items:flex-start;
+				}
+
+				.nav-links a{
+					padding:14px 12px;
+				}
+
+				.nav-links{
+					justify-content:flex-start;
+					flex-wrap:wrap;
+				}
+
+				.nav-actions{
+					margin-left:0;
+				}
+
+				main{
+					height:auto;
+					overflow:visible;
+				}
+
+				body{
+					overflow:auto;
+				}
+
+				.hero{
+					height:auto;
+					min-height:auto;
+				}
+
+				.hero-inner{
+					min-height:auto;
+					padding:90px 0 330px;
+				}
+
+				.hero-content{
+					margin-left:0;
+					max-width:100%;
+				}
+
+				.hero-content h2{
+					font-size:58px;
+				}
+
+				.hero-content h3{
+					font-size:30px;
+				}
+
+				.social-rail,
+				.slider-dots,
+				.settings-badge{
+					display:none;
+				}
+
+				.event-card{
+					grid-template-columns:1fr;
+					width:min(100% - 24px,1190px);
+					bottom:-180px;
+				}
+
+				.event-image{
+					min-height:220px;
+				}
+
+				.event-pill{
+					right:24px;
+				}
+			}
+
+			@media (max-width:600px){
+				.topbar-contact{
+					gap:12px;
+					font-size:13px;
+				}
+
+				.nav-actions a{
+					padding:10px 18px;
+				}
+
+				.brand{
+					gap:10px;
+				}
+
+				.hero-inner{
+					padding:70px 0 380px;
+				}
+
+				.hero-content h2{
+					font-size:44px;
+					letter-spacing:-1px;
+				}
+
+				.hero-content h3{
+					font-size:21px;
+				}
+
+				.hero-content p{
+					font-size:15px;
+				}
+
+				.hero-buttons{
+					gap:14px;
+				}
+
+				.hero-buttons a{
+					width:100%;
+				}
+
+				.event-body{
+					padding:34px 22px 28px;
+				}
+
+				.event-pill{
+					position:static;
+					display:inline-block;
+					margin-bottom:20px;
+					padding:12px 24px;
+				}
+
+				.countdown{
+					flex-wrap:wrap;
+				}
+			}
+		</style>
+	</head>
+	<body>
+		<!-- <header> -->
+			<!-- <div class="topbar">
+				<div class="topbar-inner">
+					<div class="topbar-contact">
+						<span>Email: info@codeboxr.com</span>
+						<span>Hotline: 880 454 5477</span>
+					</div>
+				</div>
+			</div> -->
+
+			<div class="main-nav">
+				<div class="nav-inner">
+					<div class="brand">
+						<div class="brand-mark">A</div>
+						<div class="brand-copy">
+							<h1>Alumni</h1>
+							<!-- <p>University Alumni Html Template</p> -->
+						</div>
+					</div>
+
+					<nav class="nav-links" aria-label="Main navigation">
+						<a href="index.html">Home</a>
+						<a href="about.html">About</a>
+						<a href="dashboard1.html">Dashboard</a>
+						<a href="event.html">Event</a>
+						<a href="#">Gallery</a>
+						<a href="contact.html">Contact</a>
+					</nav>
+					<div class="nav-actions">
+						<a class="login" href="login.html">Login</a>
+						<a class="signup" href="register.html">Signup</a>
+					</div>
+				</div>
+			</div>
+		<!-- </header> -->
+
+		<!-- <main> -->
+			<section class="hero">
+				<!-- <div class="social-rail" aria-label="Social links">
+					<a href="#" aria-label="Facebook">f</a>
+					<div class="line"></div>
+					<a href="#" aria-label="Twitter">t</a>
+					<div class="line"></div>
+					<a href="#" aria-label="Pinterest">p</a>
+					<div class="line"></div>
+					<a href="#" aria-label="YouTube">Y</a>
+				</div> -->
+
+				<!-- <div class="settings-badge" aria-hidden="true">*</div>
+
+				<div class="slider-dots" aria-hidden="true">
+					<span class="active"></span>
+					
+				</div> -->
+
+				<div class="hero-inner">
+					<div class="hero-content">
+						<h2 style="font-size: 50px;padding-top: 70px;">We Are Proud</h2>
+						<h3>Students of <span>Pragati Engineering College</span></h3>
+						<p>
+							Alumni management software enables organizations (typically universities and colleges) to stay in touch with their alumni, engage them through communications and events, and solicit donations.
+						</p>
+						<div class="hero-buttons">
+							<a class="primary" href="about.html">Our Mission</a>
+							<a class="secondary" href="#">Our Story</a>
+						</div>
+					</div>
+				</div>
+<!-- 
+				<div class="event-card">
+					<div class="event-image" aria-hidden="true"></div>
+					<div class="event-body">
+						<div class="event-pill">Upcoming Event</div>
+						<div class="countdown" aria-label="Event countdown">
+							<div class="time-box">
+								<strong>Days</strong>
+								<span>302</span>
+							</div>
+							<div class="time-box">
+								<strong>Hr</strong>
+								<span>10</span>
+							</div>
+							<div class="time-box">
+								<strong>Min</strong>
+								<span>19</span>
+							</div>
+							<div class="time-box">
+								<strong>Sec</strong>
+								<span>27</span>
+							</div>
+							<div class="countdown-note">Remaining</div>
+						</div>
+						<h4>We are going to arrange a get together!</h4>
+						<p>
+							Hello everybody Lorem ipsum dolor sit amet, consectetur adipisicing elit, sed do eiusmod
+							tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud
+							exercitation ullamco laboris nisi ut aliquip ex ea.
+						</p>
+					</div>
+				</div> -->
+			<!-- </section> -->
+		</main>
+
+		<script src="script.js"></script>
+	</body>
+</html>

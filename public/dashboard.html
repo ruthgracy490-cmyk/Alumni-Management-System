@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <title>Alumni Dashboard</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <header>
+        <h1>Alumni Dashboard <span class="pulse" aria-hidden="true"></span></h1>
+        <p>Browse alumni, filter by batch or job, and search by name or email.</p>
+    </header>
+
+    <main>
+        <div class="toolbar" style="max-width:980px;margin:16px auto;display:flex;gap:10px;align-items:center;flex-wrap:wrap">
+            <input id="searchInput" placeholder="Search name, email, job or batch" style="flex:1;min-width:180px;padding:10px 12px;border-radius:10px;border:1px solid #e6eefc;" />
+            <select id="batchFilter" style="padding:10px 12px;border-radius:10px;border:1px solid #e6eefc">
+                <option value="">All batches</option>
+            </select>
+            <select id="jobFilter" style="padding:10px 12px;border-radius:10px;border:1px solid #e6eefc">
+                <option value="">All jobs</option>
+            </select>
+            <button id="refreshBtn" class="btn" style="padding:10px 12px">Refresh</button>
+            <div style="margin-left:auto"><a href="#" onclick="alumniLogout()" class="btn" style="background:rgba(255,255,255,0.14);color:#fff">Logout</a></div>
+        </div>
+
+        <div id="greeting" style="max-width:980px;margin:6px auto 12px;padding:10px 12px;background:rgba(255,255,255,0.6);border-radius:10px;text-align:center"></div>
+
+        <ul id="alumniList"></ul>
+    </main>
+
+    <footer>
+        <small>Alumni data is currently stored in-memory for this demo.</small>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>

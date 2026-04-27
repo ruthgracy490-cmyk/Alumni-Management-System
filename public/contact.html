@@ -1,0 +1,654 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <title>Contact | Alumni</title>
+    <meta
+        name="description"
+        content="Contact the alumni community for events, mentorship, partnerships, and support."
+    >
+    <link rel="stylesheet" href="style.css">
+    <style>
+        :root{
+            --navy:#1c2341;
+            --blue:#3f66d4;
+            --green:#36d38a;
+            --gold:#f0cf59;
+            --ink:#1c2740;
+            --muted:#66758f;
+            --panel:#ffffff;
+            --line:#dde6f4;
+            --soft:#f6f9ff;
+        }
+
+        *{
+            box-sizing:border-box;
+            font-family:"Segoe UI",Tahoma,Geneva,Verdana,sans-serif;
+        }
+
+        body{
+            margin:0;
+            color:var(--ink);
+            background:
+                radial-gradient(circle at top left, rgba(63,102,212,0.16), transparent 24%),
+                radial-gradient(circle at bottom right, rgba(54,211,138,0.12), transparent 20%),
+                linear-gradient(180deg,#f9fbff 0%, #eef4fb 100%);
+            display:block;
+        }
+
+        a{
+            color:inherit;
+            text-decoration:none;
+        }
+
+        .topbar{
+            background:var(--navy);
+            color:#eef2ff;
+        }
+
+        .topbar-inner,
+        .nav-inner,
+        .contact-shell,
+        .footer-inner{
+            width:min(1190px,calc(100% - 40px));
+            margin:0 auto;
+        }
+
+        .topbar-inner{
+            display:flex;
+            align-items:center;
+            justify-content:flex-start;
+            gap:24px;
+            min-height:36px;
+            font-size:14px;
+            font-weight:600;
+        }
+
+        .main-nav{
+            height:78px;
+            background:#fff;
+            position:relative;
+            z-index:3;
+            box-shadow:0 1px 0 rgba(15,23,42,0.06);
+        }
+
+        .nav-inner{
+            display:grid;
+            grid-template-columns:auto 1fr auto;
+            align-items:center;
+            gap:28px;
+            min-height:78px;
+        }
+
+        .brand{
+            display:flex;
+            align-items:center;
+            gap:14px;
+            flex:0 0 auto;
+        }
+
+        .brand-mark{
+            width:44px;
+            height:44px;
+            border:2px solid var(--blue);
+            border-radius:50%;
+            display:grid;
+            place-items:center;
+            color:var(--blue);
+            font-size:20px;
+            font-weight:700;
+        }
+
+        .brand-copy h1{
+            margin:0;
+            font-size:20px;
+            color:#3c5faf;
+        }
+
+        .nav-links{
+            display:flex;
+            align-items:center;
+            flex-wrap:nowrap;
+            gap:10px;
+            font-size:15px;
+            justify-content:center;
+            min-width:0;
+            margin:0 auto;
+        }
+
+        .nav-links a{
+            padding:27px 14px 23px;
+            color:#1f2937;
+            border-bottom:4px solid transparent;
+            font-weight:700;
+            white-space:nowrap;
+            transition:background .18s ease,color .18s ease,border-color .18s ease,transform .18s ease;
+        }
+
+        .nav-links a:hover{
+            background:#edf2ff;
+            color:var(--blue);
+            border-bottom-color:var(--blue);
+            transform:translateY(-1px);
+        }
+
+        .nav-links a.active{
+            background:#edf2ff;
+            color:var(--blue);
+            border-bottom-color:var(--blue);
+        }
+
+        .nav-actions{
+            display:flex;
+            align-items:center;
+            gap:12px;
+            justify-self:end;
+        }
+
+        .nav-actions a{
+            padding:10px 20px;
+            font-size:14px;
+            font-weight:700;
+            color:#fff;
+            border-radius:4px;
+            transition:transform .18s ease,box-shadow .18s ease,opacity .18s ease;
+        }
+
+        .nav-actions a:hover{
+            transform:translateY(-2px);
+            box-shadow:0 14px 28px rgba(31,41,55,0.18);
+            opacity:.95;
+        }
+
+        .nav-actions .login{
+            background:var(--blue);
+        }
+
+        .nav-actions .signup{
+            background:var(--green);
+        }
+
+        .contact-page{
+            padding:34px 0 38px;
+        }
+
+        .contact-shell{
+            display:grid;
+            gap:24px;
+        }
+
+        .hero-panel{
+            position:relative;
+            overflow:hidden;
+            padding:46px 42px;
+            border-radius:28px;
+            background:
+                linear-gradient(rgba(16,24,44,0.72),rgba(16,24,44,0.72)),
+                url("alumnibg2.jpg") center/cover no-repeat;
+            color:#fff;
+            box-shadow:0 24px 56px rgba(29,43,79,0.18);
+        }
+
+        .hero-panel::after{
+            content:"";
+            position:absolute;
+            right:-50px;
+            top:-50px;
+            width:220px;
+            height:220px;
+            border-radius:50%;
+            background:rgba(240,207,89,0.16);
+        }
+
+        .hero-panel h2{
+            position:relative;
+            margin:0 0 14px;
+            font-size:50px;
+            line-height:1.04;
+            letter-spacing:-1.5px;
+            max-width:620px;
+        }
+
+        .hero-panel p{
+            position:relative;
+            margin:0;
+            max-width:720px;
+            font-size:17px;
+            line-height:1.8;
+            color:rgba(255,255,255,0.9);
+        }
+
+        .hero-strip{
+            position:relative;
+            display:flex;
+            flex-wrap:wrap;
+            gap:14px;
+            margin-top:24px;
+        }
+
+        .hero-chip{
+            padding:10px 16px;
+            border-radius:999px;
+            background:rgba(255,255,255,0.14);
+            border:1px solid rgba(255,255,255,0.15);
+            font-size:14px;
+            font-weight:700;
+            color:#fff;
+        }
+
+        .content-grid{
+            display:grid;
+            grid-template-columns:.95fr 1.05fr;
+            gap:24px;
+            align-items:start;
+        }
+
+        .info-column,
+        .form-card{
+            background:rgba(255,255,255,0.92);
+            border:1px solid var(--line);
+            border-radius:24px;
+            padding:28px;
+            box-shadow:0 18px 42px rgba(31,46,85,0.08);
+        }
+
+        .section-label{
+            display:inline-flex;
+            align-items:center;
+            gap:8px;
+            padding:8px 14px;
+            border-radius:999px;
+            background:#eef3ff;
+            color:var(--blue);
+            font-size:13px;
+            font-weight:800;
+            text-transform:uppercase;
+            letter-spacing:.04em;
+        }
+
+        .info-column h3,
+        .form-card h3{
+            margin:18px 0 12px;
+            font-size:30px;
+            color:#1d2a46;
+        }
+
+        .info-column p,
+        .form-card p{
+            margin:0 0 18px;
+            font-size:15px;
+            line-height:1.8;
+            color:var(--muted);
+        }
+
+        .contact-card-list{
+            display:grid;
+            gap:16px;
+            margin-top:20px;
+        }
+
+        .contact-card{
+            display:flex;
+            gap:16px;
+            align-items:flex-start;
+            padding:18px;
+            border-radius:18px;
+            background:linear-gradient(180deg,#fbfdff,#f3f7ff);
+            border:1px solid #e1e9f8;
+        }
+
+        .contact-icon{
+            width:48px;
+            height:48px;
+            border-radius:16px;
+            display:grid;
+            place-items:center;
+            background:linear-gradient(135deg,#4067d6,#7e9cff);
+            color:#fff;
+            font-size:18px;
+            font-weight:800;
+            flex:0 0 auto;
+            box-shadow:0 14px 24px rgba(63,102,212,0.2);
+        }
+
+        .contact-copy strong{
+            display:block;
+            margin-bottom:5px;
+            font-size:16px;
+            color:#20304d;
+        }
+
+        .contact-copy span{
+            display:block;
+            color:#66758f;
+            font-size:14px;
+            line-height:1.7;
+        }
+
+        .support-panel{
+            margin-top:18px;
+            padding:18px 20px;
+            border-radius:18px;
+            background:linear-gradient(135deg,#1f2d57,#2c4895);
+            color:#fff;
+        }
+
+        .support-panel strong{
+            display:block;
+            margin-bottom:8px;
+            font-size:18px;
+        }
+
+        .support-panel span{
+            display:block;
+            color:rgba(255,255,255,0.86);
+            font-size:14px;
+            line-height:1.7;
+        }
+
+        form{
+            display:grid;
+            gap:18px;
+        }
+
+        .form-grid{
+            display:grid;
+            grid-template-columns:1fr 1fr;
+            gap:16px;
+        }
+
+        .field{
+            display:grid;
+            gap:8px;
+        }
+
+        .field label{
+            font-size:14px;
+            font-weight:700;
+            color:#445470;
+        }
+
+        .field input,
+        .field textarea{
+            width:100%;
+            border:1px solid #dbe4f2;
+            border-radius:16px;
+            padding:14px 16px;
+            background:#fff;
+            color:#1f2937;
+            font-size:15px;
+            outline:none;
+            transition:border-color .18s ease,box-shadow .18s ease,transform .18s ease;
+        }
+
+        .field textarea{
+            min-height:168px;
+            resize:vertical;
+        }
+
+        .field input:focus,
+        .field textarea:focus{
+            border-color:#aebdf6;
+            box-shadow:0 0 0 4px rgba(63,102,212,0.12);
+            transform:translateY(-1px);
+        }
+
+        .submit-row{
+            display:flex;
+            align-items:center;
+            justify-content:space-between;
+            gap:16px;
+            flex-wrap:wrap;
+        }
+
+        .submit-note{
+            color:#6d7b92;
+            font-size:13px;
+            line-height:1.7;
+        }
+
+        button{
+            min-width:190px;
+            height:52px;
+            border:0;
+            border-radius:16px;
+            background:linear-gradient(135deg,#3f66d4,#6c8cff);
+            color:#fff;
+            font-size:15px;
+            font-weight:800;
+            cursor:pointer;
+            box-shadow:0 18px 28px rgba(63,102,212,0.24);
+            transition:transform .18s ease,box-shadow .18s ease,opacity .18s ease;
+        }
+
+        button:hover{
+            transform:translateY(-2px);
+            box-shadow:0 22px 34px rgba(63,102,212,0.28);
+            opacity:.97;
+        }
+
+        .footer{
+            padding:0 0 28px;
+        }
+
+        .footer-inner{
+            padding:18px 10px;
+            text-align:center;
+            color:#6d7b92;
+            font-size:14px;
+        }
+
+        @media (max-width:920px){
+            .topbar-inner,
+            .nav-inner,
+            .contact-shell,
+            .footer-inner{
+                width:min(100% - 24px,1190px);
+            }
+
+            .nav-inner{
+                display:flex;
+                flex-direction:column;
+                align-items:flex-start;
+            }
+
+            .nav-links{
+                justify-content:flex-start;
+                flex-wrap:wrap;
+            }
+
+            .nav-links a{
+                padding:14px 12px;
+            }
+
+            .content-grid{
+                grid-template-columns:1fr;
+            }
+        }
+
+        @media (max-width:640px){
+            .hero-panel{
+                padding:30px 20px;
+            }
+
+            .hero-panel h2{
+                font-size:36px;
+            }
+
+            .info-column,
+            .form-card{
+                padding:22px 18px;
+            }
+
+            .form-grid{
+                grid-template-columns:1fr;
+            }
+
+            .nav-actions a{
+                padding:10px 18px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- <header> -->
+        <!-- <div class="topbar">
+            <div class="topbar-inner">
+                <span>Email: alumni@collegeconnect.edu</span>
+                <span>Helpline: +91 880 454 5477</span>
+            </div>
+        </div> -->
+
+        <div class="main-nav">
+            <div class="nav-inner">
+                <div class="brand">
+                    <div class="brand-mark">A</div>
+                    <div class="brand-copy">
+                        <h1>Alumni</h1>
+                    </div>
+                </div>
+
+                <nav class="nav-links" aria-label="Main navigation">
+                    <a href="index.html">Home</a>
+                    <a href="about.html">About</a>
+                    <a href="dashboard1.html">Dashboard</a>
+                    <a href="event.html">Event</a>
+                    <a href="#">Gallery</a>
+                    <a class="active" href="contact.html">Contact</a>
+                </nav>
+
+                <div class="nav-actions">
+                    <a class="login" href="login.html">Login</a>
+                    <a class="signup" href="register.html">Signup</a>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <main class="contact-page">
+        <div class="contact-shell">
+            <section class="hero-panel">
+                <h2>Let’s keep the alumni conversation warm, useful, and easy to reach.</h2>
+                <p>
+                    Reach out for mentorship programs, event coordination, partnerships, technical support, or alumni engagement ideas.
+                    We’re here to make your connection with the community stronger.
+                </p>
+                <div class="hero-strip">
+                    <div class="hero-chip">Fast response for alumni support</div>
+                    <div class="hero-chip">Event and reunion coordination</div>
+                    <div class="hero-chip">Mentorship and outreach help</div>
+                </div>
+            </section>
+
+            <section class="content-grid">
+                <div class="info-column">
+                    <div class="section-label">Contact Details</div>
+                    <h3>Reach the alumni desk your way</h3>
+                    <p>
+                        Whether you have a general question, want to propose an event, or need help with your account,
+                        the alumni support team is ready to help you with the next step.
+                    </p>
+
+                    <div class="contact-card-list">
+                        <article class="contact-card">
+                            <div class="contact-icon">@</div>
+                            <div class="contact-copy">
+                                <strong>Email Us</strong>
+                                <span>alumni@collegeconnect.edu</span>
+                                <span>support@collegeconnect.edu</span>
+                            </div>
+                        </article>
+
+                        <article class="contact-card">
+                            <div class="contact-icon">#</div>
+                            <div class="contact-copy">
+                                <strong>Call The Desk</strong>
+                                <span>+91 880 454 5477</span>
+                                <span>Mon to Sat, 9:00 AM to 6:00 PM</span>
+                            </div>
+                        </article>
+
+                        <article class="contact-card">
+                            <div class="contact-icon">!</div>
+                            <div class="contact-copy">
+                                <strong>Visit The Office</strong>
+                                <span>Alumni Relations Cell</span>
+                                <span>Main Campus, Pragati Engineering College</span>
+                            </div>
+                        </article>
+                    </div>
+
+                    <div class="support-panel">
+                        <strong>Need quick help?</strong>
+                        <span>
+                            For event registration issues, profile corrections, or community access concerns,
+                            mention your registered email so the team can support you faster.
+                        </span>
+                    </div>
+                </div>
+
+                <div class="form-card">
+                    <div class="section-label">Send A Message</div>
+                    <h3>Write to the alumni team</h3>
+                    <p>
+                        Share your message below and the team will get back to you as soon as possible.
+                    </p>
+
+                    <form id="contactForm">
+                        <div class="form-grid">
+                            <div class="field">
+                                <label for="contactName">Full Name</label>
+                                <input id="contactName" type="text" placeholder="Enter your full name">
+                            </div>
+
+                            <div class="field">
+                                <label for="contactEmail">Email Address</label>
+                                <input id="contactEmail" type="email" placeholder="Enter your email">
+                            </div>
+                        </div>
+
+                        <div class="form-grid">
+                            <div class="field">
+                                <label for="contactPhone">Phone Number</label>
+                                <input id="contactPhone" type="text" placeholder="Enter your phone number">
+                            </div>
+
+                            <div class="field">
+                                <label for="contactTopic">Topic</label>
+                                <input id="contactTopic" type="text" placeholder="Mentorship, event, support...">
+                            </div>
+                        </div>
+
+                        <div class="field">
+                            <label for="contactMessage">Message</label>
+                            <textarea id="contactMessage" placeholder="Write your message here"></textarea>
+                        </div>
+
+                        <div class="submit-row">
+                            <div class="submit-note">
+                                This page is styled for the interface. If you want, I can connect this form to a backend next.
+                            </div>
+                            <button type="submit">Send Message</button>
+                        </div>
+                    </form>
+                </div>
+            </section>
+        </div>
+    </main>
+
+    <footer class="footer">
+        <div class="footer-inner">
+            Contact the alumni network for support, collaboration, and community updates.
+        </div>
+    </footer>
+
+    <script>
+        document.getElementById('contactForm')?.addEventListener('submit', function(e) {
+            e.preventDefault();
+            alert('Message sent successfully.');
+            window.location.href = 'index.html';
+        });
+    </script>
+</body>
+</html>

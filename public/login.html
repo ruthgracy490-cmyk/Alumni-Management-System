@@ -1,0 +1,360 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Login - Alumni</title>
+  <link rel="stylesheet" href="style.css">
+  <style>
+    :root{
+      --lavender:#efe8ff;
+      --peach:#ffe7dc;
+      --mint:#dff6ee;
+      --sky:#e6f0ff;
+      --ink:#25324a;
+      --muted:#66758f;
+      --line:#dbe4f2;
+      --primary:#7c6df2;
+      --primary-deep:#6252dd;
+      --card:#ffffffd9;
+    }
+
+    *{
+      box-sizing:border-box;
+      font-family:"Segoe UI",Tahoma,Geneva,Verdana,sans-serif;
+    }
+
+    body{
+      margin:0;
+      min-height:100vh;
+      color:var(--ink);
+      background:
+        radial-gradient(circle at top left, rgba(239,232,255,0.95), transparent 28%),
+        radial-gradient(circle at bottom right, rgba(223,246,238,0.92), transparent 24%),
+        linear-gradient(135deg,#fff8f5 0%, #f8fbff 52%, #f1f7ff 100%);
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      padding:12px 16px;
+      overflow:hidden;
+    }
+
+    .auth-shell{
+      width:min(1080px,100%);
+      height:min(760px,calc(100vh - 24px));
+      display:grid;
+      grid-template-columns:1.02fr .98fr;
+      border-radius:30px;
+      overflow:hidden;
+      box-shadow:0 28px 80px rgba(91,104,144,0.18);
+      background:rgba(255,255,255,0.7);
+      backdrop-filter:blur(16px);
+      border:1px solid rgba(255,255,255,0.65);
+    }
+
+    .auth-visual{
+      position:relative;
+      padding:34px 32px;
+      background:
+        linear-gradient(rgba(78,68,164,0.38),rgba(78,68,164,0.38)),
+        linear-gradient(160deg,#cfc4ff 0%, #ffdacf 48%, #d7f3ea 100%);
+      display:flex;
+      flex-direction:column;
+      justify-content:space-between;
+      min-height:auto;
+    }
+
+    .auth-visual::before{
+      content:"";
+      position:absolute;
+      inset:18px;
+      border-radius:24px;
+      background:
+        linear-gradient(rgba(27,35,62,0.26),rgba(27,35,62,0.26)),
+        url("alumnibg1.jpg") center/cover no-repeat;
+      opacity:.72;
+    }
+
+    .visual-content,
+    .visual-stats{
+      position:relative;
+      z-index:1;
+    }
+
+    .eyebrow{
+      display:inline-flex;
+      align-items:center;
+      gap:8px;
+      padding:8px 14px;
+      border-radius:999px;
+      background:rgba(255,255,255,0.2);
+      color:#fff;
+      font-size:13px;
+      font-weight:700;
+      text-transform:uppercase;
+      letter-spacing:.04em;
+    }
+
+    .auth-visual h1{
+      margin:14px 0 10px;
+      max-width:460px;
+      color:#fff;
+      font-size:42px;
+      line-height:1.02;
+      letter-spacing:-2px;
+    }
+
+    .auth-visual p{
+      margin:0;
+      max-width:470px;
+      color:rgba(255,255,255,0.9);
+      font-size:15px;
+      line-height:1.6;
+    }
+
+    .visual-stats{
+      display:grid;
+      grid-template-columns:repeat(3,minmax(0,1fr));
+      gap:10px;
+    }
+
+    .stat-card{
+      padding:14px 12px;
+      border-radius:20px;
+      background:rgba(255,255,255,0.2);
+      backdrop-filter:blur(8px);
+      color:#fff;
+    }
+
+    .stat-card strong{
+      display:block;
+      font-size:22px;
+      margin-bottom:4px;
+    }
+
+    .stat-card span{
+      font-size:12px;
+      line-height:1.35;
+      color:rgba(255,255,255,0.86);
+    }
+
+    .auth-panel{
+      padding:34px 36px;
+      background:linear-gradient(180deg,rgba(255,255,255,0.94),rgba(255,255,255,0.88));
+      display:flex;
+      align-items:center;
+      justify-content:center;
+    }
+
+    .panel-inner{
+      width:min(100%,420px);
+    }
+
+    .brand-link{
+      display:inline-flex;
+      align-items:center;
+      gap:12px;
+      margin-bottom:16px;
+      color:#425fd3;
+      font-weight:800;
+      font-size:20px;
+    }
+
+    .brand-mark{
+      width:44px;
+      height:44px;
+      border-radius:50%;
+      border:2px solid #5f77ea;
+      display:grid;
+      place-items:center;
+      font-size:22px;
+    }
+
+    .panel-inner h2{
+      margin:0 0 8px;
+      font-size:32px;
+      color:#202c44;
+    }
+
+    .panel-subtitle{
+      margin:0 0 20px;
+      color:var(--muted);
+      font-size:14px;
+      line-height:1.55;
+    }
+
+    form{
+      display:grid;
+      gap:12px;
+    }
+
+    .field{
+      display:grid;
+      gap:6px;
+    }
+
+    .field label{
+      font-size:13px;
+      font-weight:700;
+      color:#47556f;
+    }
+
+    .field input{
+      width:100%;
+      height:48px;
+      padding:0 16px;
+      border-radius:16px;
+      border:1px solid var(--line);
+      background:linear-gradient(180deg,#ffffff,#f9fbff);
+      color:var(--ink);
+      font-size:15px;
+      outline:none;
+      transition:border-color .18s ease,box-shadow .18s ease,transform .18s ease;
+    }
+
+    .field input:focus{
+      border-color:#b5bcff;
+      box-shadow:0 0 0 4px rgba(124,109,242,0.14);
+      transform:translateY(-1px);
+    }
+
+    button{
+      margin-top:4px;
+      height:50px;
+      border:0;
+      border-radius:18px;
+      background:linear-gradient(135deg,var(--primary),var(--primary-deep));
+      color:#fff;
+      font-size:16px;
+      font-weight:800;
+      letter-spacing:.02em;
+      cursor:pointer;
+      box-shadow:0 18px 28px rgba(98,82,221,0.28);
+      transition:transform .18s ease,box-shadow .18s ease,opacity .18s ease;
+    }
+
+    button:hover{
+      transform:translateY(-2px);
+      box-shadow:0 22px 34px rgba(98,82,221,0.34);
+      opacity:.97;
+    }
+
+    .auth-links{
+      margin-top:16px;
+      display:grid;
+      gap:8px;
+    }
+
+    .auth-links p{
+      margin:0;
+      color:var(--muted);
+      font-size:13px;
+    }
+
+    .auth-links a{
+      color:#596ee1;
+      font-weight:700;
+    }
+
+    @media (max-width:920px){
+      body{
+        overflow:auto;
+        padding:20px 16px;
+      }
+
+      .auth-shell{
+        height:auto;
+        grid-template-columns:1fr;
+      }
+
+      .auth-visual{
+        min-height:520px;
+      }
+    }
+
+    @media (max-width:640px){
+      body{
+        padding:16px;
+      }
+
+      .auth-visual,
+      .auth-panel{
+        padding:32px 22px;
+      }
+
+      .auth-visual h1{
+        font-size:40px;
+      }
+
+      .visual-stats{
+        grid-template-columns:1fr;
+      }
+
+      .panel-inner h2{
+        font-size:30px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <main class="auth-shell">
+    <section class="auth-visual" aria-hidden="true">
+      <div class="visual-content">
+        <div class="eyebrow">Welcome Back</div>
+        <h1>Step into your alumni circle with a softer, brighter experience.</h1>
+        <p>
+          Reconnect with classmates, discover events, and stay close to your college community through one calm and inviting space.
+        </p>
+      </div>
+
+      <div class="visual-stats">
+        <article class="stat-card">
+          <strong>12K+</strong>
+          <span>Members already connected</span>
+        </article>
+        <article class="stat-card">
+          <strong>300+</strong>
+          <span>Career conversations started</span>
+        </article>
+        <article class="stat-card">
+          <strong>48</strong>
+          <span>Regional alumni groups</span>
+        </article>
+      </div>
+    </section>
+
+    <section class="auth-panel">
+      <div class="panel-inner">
+        <a class="brand-link" href="index.html">
+          <span class="brand-mark" >A</span>
+          <span>Alumni</span>
+        </a>
+
+        <h2>Login</h2>
+        <p class="panel-subtitle">Access your account to explore alumni events, stories, and opportunities.</p>
+
+        <form id="loginForm">
+          <div class="field">
+            <label for="email">Email Address</label>
+            <input type="email" id="email" placeholder="Enter your email" required>
+          </div>
+
+          <div class="field">
+            <label for="password">Password</label>
+            <input type="password" id="password" placeholder="Enter your password" required>
+          </div>
+
+          <button type="submit">Login</button>
+        </form>
+
+        <div class="auth-links">
+          <p>Not registered? <a href="register.html">Create an account</a></p>
+          <p><a href="index.html">Back to Home</a></p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>

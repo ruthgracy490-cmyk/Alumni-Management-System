@@ -1,0 +1,735 @@
+<!DOCTYPE html>
+<html lang="en">
+	<head>
+		<meta charset="utf-8">
+		<meta name="viewport" content="width=device-width,initial-scale=1">
+		<title>About | Alumni</title>
+		<meta
+			name="description"
+			content="About the Alumni community, our mission, impact, and how members stay connected."
+		>
+		<link rel="stylesheet" href="style.css">
+		<style>
+			:root{
+				--navy:#1c2341;
+				--blue:#3f66d4;
+				--green:#36d38a;
+				--sky:#edf2ff;
+				--gold:#f5cb4c;
+				--ink:#18212f;
+				--muted:#607089;
+				--panel:#ffffff;
+				--soft:#f4f7fc;
+			}
+
+			*{
+				box-sizing:border-box;
+				font-family:"Segoe UI",Tahoma,Geneva,Verdana,sans-serif;
+			}
+
+			body{
+				margin:0;
+				color:var(--ink);
+				background:
+					radial-gradient(circle at top left, rgba(64,103,214,0.18), transparent 28%),
+					linear-gradient(180deg,#f8fbff 0%, #eef4fb 100%);
+				display:block;
+			}
+
+			a{
+				color:inherit;
+				text-decoration:none;
+			}
+
+			.page-shell{
+				min-height:100vh;
+			}
+
+			.topbar{
+				background:var(--navy);
+				color:#eef2ff;
+			}
+
+			.topbar-inner,
+			.nav-inner,
+			.section-inner,
+			.footer-inner{
+				width:min(1190px,calc(100% - 50px));
+				margin:0 auto;
+			}
+
+			.topbar-inner{
+				display:flex;
+				align-items:center;
+				justify-content:flex-start;
+				gap:20px;
+				min-height:36px;
+				font-size:14px;
+			}
+
+			.topbar-copy{
+				display:flex;
+				gap:40px;
+				flex-wrap:wrap;
+				font-weight:600;
+			}
+
+			.main-nav{
+				height:78px;
+				background:#fff;
+				position:relative;
+				z-index:3;
+				box-shadow:0 1px 0 rgba(15,23,42,0.06);
+			}
+
+			.nav-inner{
+				display:grid;
+				grid-template-columns:auto 1fr auto;
+				align-items:center;
+				gap:28px;
+				min-height:78px;
+			}
+
+			.brand{
+				display:flex;
+				align-items:center;
+				gap:14px;
+				flex:0 0 auto;
+			}
+
+			.brand-mark{
+				width:44px;
+				height:44px;
+				border:2px solid var(--blue);
+				border-radius:50%;
+				display:grid;
+				place-items:center;
+				color:var(--blue);
+				font-size:20px;
+				font-weight:700;
+			}
+
+			.brand-copy h1{
+				margin:0;
+				font-size:20px;
+				color:#3c5faf;
+			}
+
+			.brand-copy p{
+				margin:2px 0 0;
+				font-size:11px;
+				color:#6b7280;
+			}
+
+			.nav-links{
+				display:flex;
+				align-items:center;
+				flex-wrap:nowrap;
+				justify-content:center;
+				gap:10px;
+				min-width:0;
+				margin:0 auto;
+				font-size:15px;
+			}
+
+			.nav-links a{
+				padding:27px 14px 23px;
+				border-bottom:4px solid transparent;
+				font-weight:700;
+				color:#1f2937;
+				white-space:nowrap;
+				transition:background .18s ease,color .18s ease,border-color .18s ease,transform .18s ease;
+			}
+
+			.nav-links a:hover{
+				background:var(--sky);
+				color:var(--blue);
+				border-bottom-color:var(--blue);
+				transform:translateY(-1px);
+			}
+
+			.nav-links a.active{
+				background:var(--sky);
+				color:var(--blue);
+				border-bottom-color:var(--blue);
+			}
+
+			.nav-actions{
+				display:flex;
+				align-items:center;
+				gap:12px;
+				justify-self:end;
+			}
+
+			.nav-actions a{
+				padding:10px 20px;
+				font-size:14px;
+				font-weight:700;
+				color:#fff;
+				border-radius:4px;
+				transition:transform .18s ease,box-shadow .18s ease,opacity .18s ease;
+			}
+
+			.nav-actions a:hover{
+				transform:translateY(-2px);
+				box-shadow:0 14px 28px rgba(31,41,55,0.18);
+				opacity:.95;
+			}
+
+			.nav-actions .login{
+				background:var(--blue);
+			}
+
+			.nav-actions .signup{
+				background:var(--green);
+			}
+
+			.hero{
+				position:relative;
+				padding:72px 0 46px;
+				overflow:hidden;
+			}
+
+			.hero::before{
+				content:"";
+				position:absolute;
+				inset:36px 0 auto;
+				height:540px;
+				background:
+					linear-gradient(rgba(15,21,40,0.7),rgba(15,21,40,0.64)),
+					url("alumnibg.jpg") center/cover no-repeat;
+				border-radius:34px;
+				box-shadow:0 28px 60px rgba(20,29,52,0.18);
+			}
+
+			.hero-inner{
+				position:relative;
+				z-index:1;
+				display:grid;
+				grid-template-columns:1.2fr .9fr;
+				gap:36px;
+				align-items:center;
+				padding:74px 48px 92px;
+			}
+
+			.hero-copy{
+				color:#fff;
+				max-width:680px;
+			}
+
+			.eyebrow{
+				display:inline-flex;
+				align-items:center;
+				gap:10px;
+				padding:8px 14px;
+				background:rgba(255,255,255,0.12);
+				border:1px solid rgba(255,255,255,0.15);
+				border-radius:999px;
+				font-size:13px;
+				font-weight:700;
+				letter-spacing:.04em;
+				text-transform:uppercase;
+			}
+
+			.hero-copy h2{
+				margin:22px 0 18px;
+				font-size:62px;
+				line-height:1.02;
+				letter-spacing:-2px;
+			}
+
+			.hero-copy p{
+				margin:0;
+				max-width:620px;
+				font-size:18px;
+				line-height:1.75;
+				color:rgba(255,255,255,0.88);
+			}
+
+			.hero-actions{
+				display:flex;
+				flex-wrap:wrap;
+				gap:16px;
+				margin-top:28px;
+			}
+
+			.hero-actions a{
+				padding:14px 22px;
+				border-radius:999px;
+				font-weight:800;
+				font-size:14px;
+				text-transform:uppercase;
+				letter-spacing:.03em;
+			}
+
+			.hero-actions .primary{
+				background:var(--gold);
+				color:#111827;
+			}
+
+			.hero-actions .secondary{
+				background:rgba(255,255,255,0.12);
+				border:1px solid rgba(255,255,255,0.18);
+				color:#fff;
+			}
+
+			.hero-card{
+				background:rgba(255,255,255,0.94);
+				border:1px solid rgba(255,255,255,0.42);
+				border-radius:28px;
+				padding:30px;
+				box-shadow:0 24px 50px rgba(13,21,40,0.18);
+			}
+
+			.hero-card h3{
+				margin:0 0 18px;
+				font-size:24px;
+				color:#1d2a44;
+			}
+
+			.stat-grid{
+				display:grid;
+				grid-template-columns:repeat(2,minmax(0,1fr));
+				gap:16px;
+			}
+
+			.stat{
+				padding:18px;
+				background:linear-gradient(180deg,#ffffff,#f6f9ff);
+				border-radius:20px;
+				border:1px solid #e8eefb;
+			}
+
+			.stat strong{
+				display:block;
+				margin-bottom:6px;
+				font-size:28px;
+				color:var(--blue);
+			}
+
+			.stat span{
+				font-size:14px;
+				color:var(--muted);
+				font-weight:600;
+			}
+
+			.content-section{
+				padding:34px 0 78px;
+			}
+
+			.section-grid{
+				display:grid;
+				grid-template-columns:1.05fr .95fr;
+				gap:30px;
+				align-items:start;
+			}
+
+			.story-card,
+			.panel-card,
+			.values-card{
+				background:var(--panel);
+				border-radius:28px;
+				padding:32px;
+				box-shadow:0 18px 44px rgba(28,41,71,0.09);
+				border:1px solid rgba(214,224,242,0.8);
+			}
+
+			.story-card h3,
+			.panel-card h3,
+			.values-card h3{
+				margin:0 0 16px;
+				font-size:28px;
+				color:#1b2a45;
+			}
+
+			.story-card p,
+			.panel-card p{
+				margin:0 0 16px;
+				font-size:16px;
+				line-height:1.8;
+				color:#506079;
+			}
+
+			.highlight{
+				display:grid;
+				grid-template-columns:repeat(3,minmax(0,1fr));
+				gap:16px;
+				margin-top:24px;
+			}
+
+			.highlight article{
+				padding:18px;
+				border-radius:22px;
+				background:linear-gradient(180deg,#eff4ff,#f9fbff);
+				border:1px solid #e1e9fb;
+			}
+
+			.highlight strong{
+				display:block;
+				margin-bottom:8px;
+				font-size:17px;
+				color:#223252;
+			}
+
+			.highlight span{
+				font-size:14px;
+				line-height:1.6;
+				color:#62728a;
+			}
+
+			.panel-stack{
+				display:grid;
+				gap:24px;
+			}
+
+			.panel-card{
+				background:
+					linear-gradient(135deg,rgba(64,103,214,0.06),rgba(255,255,255,0.96)),
+					#fff;
+			}
+
+			.quote{
+				margin-top:18px;
+				padding:18px 20px;
+				border-left:4px solid var(--gold);
+				background:#f8fbff;
+				border-radius:0 18px 18px 0;
+				color:#4d5d77;
+				font-style:italic;
+				line-height:1.8;
+			}
+
+			.values-list{
+				display:grid;
+				gap:14px;
+				margin-top:20px;
+			}
+
+			.values-list article{
+				display:flex;
+				gap:14px;
+				align-items:flex-start;
+				padding:16px 18px;
+				border-radius:18px;
+				background:#f7faff;
+				border:1px solid #e3ebfa;
+			}
+
+			.value-mark{
+				width:38px;
+				height:38px;
+				border-radius:12px;
+				display:grid;
+				place-items:center;
+				background:linear-gradient(135deg,#4067d6,#7095ff);
+				color:#fff;
+				font-weight:800;
+				flex:0 0 auto;
+			}
+
+			.values-list strong{
+				display:block;
+				margin-bottom:4px;
+				color:#223252;
+			}
+
+			.values-list span{
+				font-size:14px;
+				line-height:1.7;
+				color:#62728a;
+			}
+
+			.footer{
+				padding:0 0 28px;
+			}
+
+			.footer-inner{
+				padding:22px 26px;
+				border-radius:24px;
+				background:#fff;
+				border:1px solid #e5ebf8;
+				box-shadow:0 14px 36px rgba(25,38,67,0.08);
+				display:flex;
+				align-items:center;
+				justify-content:space-between;
+				gap:16px;
+				color:#5f6f88;
+				font-size:14px;
+			}
+
+			.footer-nav{
+				display:flex;
+				gap:18px;
+				flex-wrap:wrap;
+			}
+
+			@media (max-width:980px){
+				.nav-inner,
+				.hero-inner,
+				.section-grid,
+				.footer-inner{
+					display:flex;
+					flex-direction:column;
+					align-items:flex-start;
+				}
+
+				.topbar-inner,
+				.nav-inner,
+				.section-inner,
+				.footer-inner{
+					width:min(100% - 24px,1190px);
+				}
+
+				.nav-links{
+					justify-content:flex-start;
+					flex-wrap:wrap;
+				}
+
+				.nav-links a{
+					padding:14px 12px;
+				}
+
+				.nav-actions{
+					margin-left:0;
+				}
+
+				.hero::before{
+					inset:20px 0 auto;
+					height:620px;
+					border-radius:28px;
+				}
+
+				.hero-inner{
+					padding:54px 30px 72px;
+				}
+
+				.hero-copy h2{
+					font-size:48px;
+				}
+
+				.highlight{
+					grid-template-columns:1fr;
+				}
+			}
+
+			@media (max-width:640px){
+				.topbar-inner,
+				nav,
+				.nav-actions,
+				.hero-actions,
+				.footer-inner{
+					width:100%;
+				}
+
+				.topbar-copy{
+					gap:10px;
+				}
+
+				.nav-actions a{
+					padding:10px 18px;
+				}
+
+				.hero{
+					padding-top:44px;
+				}
+
+				.hero::before{
+					height:680px;
+				}
+
+				.hero-inner{
+					padding:38px 20px 56px;
+				}
+
+				.hero-copy h2{
+					font-size:40px;
+				}
+
+				.hero-copy p{
+					font-size:16px;
+				}
+
+				.stat-grid{
+					grid-template-columns:1fr;
+				}
+
+				.story-card,
+				.panel-card,
+				.values-card{
+					padding:24px;
+				}
+			}
+		</style>
+	</head>
+	<body>
+		<div class="page-shell">
+			<!-- <header> -->
+				<!-- <div class="topbar">
+					<div class="topbar-inner">
+						<div class="topbar-copy">
+							<span>Email: alumni@collegeconnect.edu</span>
+							<span>Community Desk: +91 880 454 5477</span>
+						</div>
+						<span>Where alumni stories keep moving forward</span>
+					</div>
+				</div> -->
+
+				<div class="main-nav">
+					<div class="nav-inner">
+						<div class="brand">
+							<div class="brand-mark">A</div>
+							<div class="brand-copy">
+								<h1>Alumni</h1>
+								<!-- <p>Stronger together</p> -->
+							</div>
+						</div>
+
+						<nav class="nav-links" aria-label="Main navigation">
+							<a href="index.html">Home</a>
+							<a class="" href="about.html">About</a>
+							<a href="dashboard1.html">Dashboard</a>
+							<a href="event.html">Event</a>
+							<a href="#">Gallery</a>
+							<a href="contact.html">Contact</a>
+						</nav>
+
+						<div class="nav-actions">
+							<a class="login" href="login.html">Login</a>
+							<a class="signup" href="register.html">Signup</a>
+						</div>
+					</div>      
+				</div>
+			<!-- </header> -->
+
+			<!-- <main> -->
+				<section class="hero">
+					<div class="hero-inner">
+						<div class="hero-copy">
+							<div class="eyebrow">About Our Alumni Network</div>
+							<h4 style="color:white">Built to celebrate journeys, open doors, and keep every batch connected.</h4>
+							<p>
+								Our alumni community brings together graduates, mentors, faculty, and student leaders in
+								one vibrant space. It is where success stories are shared, opportunities are discovered,
+								and meaningful relationships continue long after graduation day.
+							</p>
+							<div class="hero-actions">
+								<a class="primary" href="register.html">Join the Community</a>
+								<a class="secondary" href="event.html">Explore Events</a>
+							</div>
+						</div>
+
+						<aside class="hero-card">
+							<h3>Community at a glance</h3>
+							<div class="stat-grid">
+								<div class="stat">
+									<strong>12K+</strong>
+									<span>Registered alumni members</span>
+								</div>
+								<div class="stat">
+									<strong>48</strong>
+									<span>Active international chapters</span>
+								</div>
+								<div class="stat">
+									<strong>320+</strong>
+									<span>Mentorship conversations started</span>
+								</div>
+								<div class="stat">
+									<strong>85%</strong>
+									<span>Members engaged each semester</span>
+								</div>
+							</div>
+						</aside>
+					</div>
+				</section>
+
+				<section class="content-section">
+					<div class="section-inner">
+						<div class="section-grid">
+							<div class="story-card">
+								<h3>Why this network matters</h3>
+								<p>
+									An alumni community is more than a directory. It becomes a living support system for
+									career growth, collaboration, entrepreneurship, and belonging. From first jobs to
+									industry leadership, members help each other navigate every stage of the journey.
+								</p>
+								<p>
+									We designed this space to make reconnection feel warm and immediate. Whether someone is
+									looking for guidance, planning a reunion, or searching for trusted professional
+									contacts, the community stays ready to respond.
+								</p>
+
+								<div class="highlight">
+									<article>
+										<strong>Mentorship</strong>
+										<span>Graduates support students and young professionals with practical advice.</span>
+									</article>
+									<article>
+										<strong>Opportunity</strong>
+										<span>Jobs, internships, collaborations, and referrals circulate across the network.</span>
+									</article>
+									<article>
+										<strong>Belonging</strong>
+										<span>Every event and story keeps the campus spirit alive beyond graduation.</span>
+									</article>
+								</div>
+							</div>
+
+							<div class="panel-stack">
+								<div class="panel-card">
+									<h3>Our mission</h3>
+									<p>
+										To create a thoughtful, lasting bridge between alumni and the institution by making
+										community participation easier, more personal, and more impactful.
+									</p>
+									<div class="quote">
+										"When alumni stay connected, students feel inspired, faculty feel supported, and the
+										institution grows stronger with every shared experience."
+									</div>
+								</div>
+
+								<div class="values-card">
+									<h3>What we value</h3>
+									<div class="values-list">
+										<article>
+											<div class="value-mark">1</div>
+											<div>
+												<strong>Authentic connection</strong>
+												<span>We focus on relationships that feel human, helpful, and long-lasting.</span>
+											</div>
+										</article>
+										<article>
+											<div class="value-mark">2</div>
+											<div>
+												<strong>Shared growth</strong>
+												<span>Knowledge, experience, and support are strongest when exchanged openly.</span>
+											</div>
+										</article>
+										<article>
+											<div class="value-mark">3</div>
+											<div>
+												<strong>Pride in legacy</strong>
+												<span>Every alumnus contributes to the evolving story of the institution.</span>
+											</div>
+										</article>
+									</div>
+								</div>
+							</div>
+						</div>
+					</div>
+				</section>
+			</main>
+
+			<!-- <footer class="footer">
+				<div class="footer-inner">
+					<span>Alumni community platform for stories, support, and shared progress.</span>
+					<div class="footer-nav">
+						<a href="index.html">Home</a>
+						<a href="about.html">About</a>
+						<a href="login.html">Login</a>
+						<a href="register.html">Signup</a>
+					</div>
+				</div>
+			</footer> -->
+		</div>
+	</body>
+</html>
